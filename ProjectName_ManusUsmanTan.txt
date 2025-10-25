@@ -1,0 +1,280 @@
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h> 
+
+// Function prototypes
+void showMenu();
+void showOrders(int milkTea, int fries, int burger, int shawarma, int noodles, float total);
+
+int main() {
+    int choice, quantity;  // For menu selection and quantity input
+    int milkTea = 0, fries = 0, burger = 0, shawarma = 0, noodles = 0; // Item counter
+    float total = 0;       // Total price
+    int running = 1;       // Main loop control
+
+    // Header Welcome
+    printf("<<<<<<<<<<<<<< >>>>>>>>>>>>>>\n");
+    printf("<   Welcome to Snack Shop   >\n");
+    printf("<<<<<<<<<<<<<< >>>>>>>>>>>>>>\n");
+
+    while (running) {
+        showMenu();  // Display menu
+        printf("Enter your choice (1-7): ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("How many Milk Tea (120 PHP each)? ");
+                scanf("%d", &quantity);
+                milkTea += quantity;
+                total += 120 * quantity;
+                printf("Added %d Milk Tea(s)!\n", quantity);
+                break;
+            case 2:
+                printf("How many Fries (75 PHP each)? ");
+                scanf("%d", &quantity);
+                fries += quantity;
+                total += 75 * quantity;
+                printf("Added %d Fries!\n", quantity);
+                break;
+            case 3:
+                printf("How many Burgers (70 PHP each)? ");
+                scanf("%d", &quantity);
+                burger += quantity;
+                total += 70 * quantity;
+                printf("Added %d Burger(s)!\n", quantity);
+                break;
+            case 4:
+                printf("How many Shawarma (95 PHP each)? ");
+                scanf("%d", &quantity);
+                shawarma += quantity;
+                total += 95 * quantity;
+                printf("Added %d Shawarma(s)!\n", quantity);
+                break;
+            case 5:
+                printf("How many Noodles (120 PHP each)? ");
+                scanf("%d", &quantity);
+                noodles += quantity;
+                total += 120 * quantity;
+                printf("Added %d Noodles!\n", quantity);
+                break;
+            case 6: {
+                int checkoutRunning = 1;
+                while (checkoutRunning) {
+                    int option;
+                    printf("\n<<<<<< Your Orders >>>>>>\n");
+                    showOrders(milkTea, fries, burger, shawarma, noodles, total);
+
+                    printf("\nWould you like to:\n");
+                    printf("1. Add More Items\n");
+                    printf("2. Remove Items\n");
+                    printf("3. Proceed to Payment\n");
+                    printf("Choose option (1-3): ");
+                    scanf("%d", &option);
+
+                    if (option == 1) {
+                        int addChoice = 0;
+                        while (addChoice != 6) {
+                            printf("\nWhat would you like to add?\n");
+                            printf("1. Milk Tea\n2. Fries\n3. Burger\n4. Shawarma\n5. Noodles\n6. Back\nChoose (1-6): ");
+                            scanf("%d", &addChoice);
+                            switch (addChoice) {
+                                case 1:
+                                    printf("You currently have %d Milk Tea(s) in your cart.\n", milkTea);
+                                    printf("How many Milk Tea (120 PHP each) to add? ");
+                                    scanf("%d", &quantity);
+                                    milkTea += quantity;
+                                    total += 120 * quantity;
+                                    printf("Added %d Milk Tea(s)!\n", quantity);
+                                    break;
+                                case 2:
+                                    printf("You currently have %d Fries in your cart.\n", fries);
+                                    printf("How many Fries (75 PHP each) to add? ");
+                                    scanf("%d", &quantity);
+                                    fries += quantity;
+                                    total += 75 * quantity;
+                                    printf("Added %d Fries!\n", quantity);
+                                    break;
+                                case 3:
+                                    printf("You currently have %d Burger(s) in your cart.\n", burger);
+                                    printf("How many Burgers (70 PHP each) to add? ");
+                                    scanf("%d", &quantity);
+                                    burger += quantity;
+                                    total += 70 * quantity;
+                                    printf("Added %d Burger(s)!\n", quantity);
+                                    break;
+                                case 4:
+                                    printf("You currently have %d Shawarma(s) in your cart.\n", shawarma);
+                                    printf("How many Shawarma (95 PHP each) to add? ");
+                                    scanf("%d", &quantity);
+                                    shawarma += quantity;
+                                    total += 95 * quantity;
+                                    printf("Added %d Shawarma(s)!\n", quantity);
+                                    break;
+                                case 5:
+                                    printf("You currently have %d Noodles in your cart.\n", noodles);
+                                    printf("How many Noodles (120 PHP each) to add? ");
+                                    scanf("%d", &quantity);
+                                    noodles += quantity;
+                                    total += 120 * quantity;
+                                    printf("Added %d Noodles!\n", quantity);
+                                    break;
+                                case 6:
+                                    printf("Returning to View Orders menu...\n");
+                                    break;
+                                default:
+                                    printf("Invalid choice! Please pick 1-6.\n");
+                                    break;
+                            }
+
+                            if (addChoice >=1 && addChoice <=5) {
+                                printf("\n<<<<<< Updated Orders >>>>>>\n");
+                                showOrders(milkTea, fries, burger, shawarma, noodles, total);
+                            }
+                        }
+                    }
+
+                    // --- Remove Items Loop ---
+                    else if (option == 2) {
+                        int removeChoice = 0;
+                        while (removeChoice != 6) {
+                            printf("\nWhich item would you like to remove?\n");
+                            printf("1. Milk Tea\n2. Fries\n3. Burger\n4. Shawarma\n5. Noodles\n6. Back\nChoose: ");
+                            scanf("%d", &removeChoice);
+
+                            switch (removeChoice) {
+                                case 1:
+                                    if (milkTea == 0) {
+                                        printf("Cannot remove Milk Tea. You haven't ordered any.\n");
+                                        break;
+                                    }
+                                    printf("You currently have %d Milk Tea(s) in your cart.\n", milkTea);
+                                    printf("How many to remove? ");
+                                    scanf("%d", &quantity);
+                                    if (quantity <= milkTea) {
+                                        milkTea -= quantity;
+                                        total -= 120 * quantity;
+                                        printf("Removed %d Milk Tea(s)!\n", quantity);
+                                    } else printf("Not enough Milk Tea to remove!\n");
+                                    break;
+                                case 2:
+                                    if (fries == 0) { printf("Cannot remove Fries. You haven't ordered any.\n"); break; }
+                                    printf("You currently have %d Fries in your cart.\n", fries);
+                                    printf("How many to remove? ");
+                                    scanf("%d", &quantity);
+                                    if (quantity <= fries) { fries -= quantity; total -= 75 * quantity; printf("Removed %d Fries!\n", quantity); }
+                                    else printf("Not enough Fries to remove!\n");
+                                    break;
+                                case 3:
+                                    if (burger == 0) { printf("Cannot remove Burger. You haven't ordered any.\n"); break; }
+                                    printf("You currently have %d Burger(s) in your cart.\n", burger);
+                                    printf("How many to remove? ");
+                                    scanf("%d", &quantity);
+                                    if (quantity <= burger) { burger -= quantity; total -= 70 * quantity; printf("Removed %d Burger(s)!\n", quantity); }
+                                    else printf("Not enough Burgers to remove!\n");
+                                    break;
+                                case 4:
+                                    if (shawarma == 0) { printf("Cannot remove Shawarma. You haven't ordered any.\n"); break; }
+                                    printf("You currently have %d Shawarma(s) in your cart.\n", shawarma);
+                                    printf("How many to remove? ");
+                                    scanf("%d", &quantity);
+                                    if (quantity <= shawarma) { shawarma -= quantity; total -= 95 * quantity; printf("Removed %d Shawarma(s)!\n", quantity); }
+                                    else printf("Not enough Shawarma to remove!\n");
+                                    break;
+                                case 5:
+                                    if (noodles == 0) { printf("Cannot remove Noodles. You haven't ordered any.\n"); break; }
+                                    printf("You currently have %d Noodles in your cart.\n", noodles);
+                                    printf("How many to remove? ");
+                                    scanf("%d", &quantity);
+                                    if (quantity <= noodles) { noodles -= quantity; total -= 120 * quantity; printf("Removed %d Noodles!\n", quantity); }
+                                    else printf("Not enough Noodles to remove!\n");
+                                    break;
+                                case 6: printf("Returning to View Orders menu...\n"); break;
+                                default: printf("Invalid choice! Please pick 1-6.\n"); break;
+                            }
+
+                            if (removeChoice >=1 && removeChoice <=5) {
+                                printf("\n<<<<<< Updated Orders >>>>>>\n");
+                                showOrders(milkTea, fries, burger, shawarma, noodles, total);
+                            }
+                        }
+                    }
+
+                    // Payment section
+                    else if (option == 3) {
+                        printf("\n<<<<<< Checkout >>>>>>\n");
+                        showOrders(milkTea, fries, burger, shawarma, noodles, total);
+
+                        int payChoice;
+                        printf("\nSelect Payment Method:\n1. Cash\n2. Cashless\nChoose (1-2): ");
+                        scanf("%d", &payChoice);
+
+                        if (payChoice == 1) {
+                            printf("Here's your receipt.\nPlease proceed to the cashier.\nThank you! Enjoy your meal!:)\n");
+                            milkTea = fries = burger = shawarma = noodles = 0;
+                            total = 0;
+                            checkoutRunning = 0;
+                        } else if (payChoice == 2) {
+                            int cashlessChoice;
+                            printf("\nSelect Cashless Type:\n1. GCash\n2. Debit\nChoose (1-2): ");
+                            scanf("%d", &cashlessChoice);
+
+                            if (cashlessChoice == 1) {
+                                printf("Please scan the QR\n");
+                                sleep(1); printf("...\n"); sleep(1); printf("...\n"); sleep(1); printf("...\n"); sleep(1);
+                                printf("Payment succeed!\nThank you! Enjoy your meal!:)\n");
+                            } else if (cashlessChoice == 2) {
+                                printf("Please Insert your card\n");
+                                sleep(1); printf("...\n"); sleep(1); printf("...\n"); sleep(1); printf("...\n"); sleep(1);
+                                printf("Payment succeed!\nThank you! Enjoy your meal!:)\n");
+                            } else { printf("Invalid cashless option.\n"); sleep(2); continue; }
+
+                            milkTea = fries = burger = shawarma = noodles = 0;
+                            total = 0;
+                            checkoutRunning = 0;
+                        } else { printf("Invalid payment choice. Returning to View Orders menu...\n"); sleep(2); }
+                    }
+
+                    else { printf("Invalid option! Returning to View Orders menu...\n"); sleep(2); }
+                }
+                break;
+            }
+
+            case 7:
+                printf("\nExiting system. Goodbye!\n");
+                running = 0;
+                break;
+
+            default:
+                printf("Invalid choice! Please pick between 1 to 7.\n");
+                break;
+        }
+    }
+
+    return 0;
+}
+
+// MENU 
+void showMenu() {
+    printf("\n<<<<<<<<<<<<<< >>>>>>>>>>>>>>\n");
+    printf("<           MENU            >\n");
+    printf("<<<<<<<<<<<<<< >>>>>>>>>>>>>>\n");
+    printf("1. Milk Tea  - 120 PHP\n");
+    printf("2. Fries     -  75 PHP\n");
+    printf("3. Burger    -  70 PHP\n");
+    printf("4. Shawarma  -  95 PHP\n");
+    printf("5. Noodles   - 120 PHP\n");
+    printf("6. View Orders\n");
+    printf("7. Exit\n");
+    printf("<<<<<<<<<<<<<< >>>>>>>>>>>>>>\n");
+}
+
+// To SHOW ORDERS
+void showOrders(int milkTea, int fries, int burger, int shawarma, int noodles, float total) {
+    printf("Milk Tea: %d\n", milkTea);
+    printf("Fries: %d\n", fries);
+    printf("Burger: %d\n", burger);
+    printf("Shawarma: %d\n", shawarma);
+    printf("Noodles: %d\n", noodles);
+    printf("Total: %.2f PHP\n", total);
+}
